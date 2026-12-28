@@ -1,0 +1,17 @@
+<Project>
+    <PropertyGroup>
+
+        <!-- Windows: -->
+        <!-- C:/Program Files (x86)/Steam/steamapps/common/ULTRAKILL -->
+
+        <!-- Linux: -->
+        <!-- $(HOME)/.local/share/Steam/steamapps/common/ULTRAKILL -->
+
+        <!-- Path to your ULTRAKILL game's files. Likely one of the above. -->
+        <GamePath Condition="'$(GamePath)' == ''"></GamePath>
+        
+        <!-- Path to your mod manager's profile. Building will auto-deploy into a plugin folder within this -->
+        <ModManagerPath Condition="'$(ModManagerPath)' == ''"></ModManagerPath>
+        
+    </PropertyGroup>
+</Project>

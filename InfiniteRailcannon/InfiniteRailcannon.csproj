@@ -1,0 +1,58 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <Import Project="Paths.props" />
+    
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <LangVersion>14.0</LangVersion>
+        <Nullable>disable</Nullable>
+
+        <AssemblyName>InfiniteRailcannon</AssemblyName>
+        <Description>-- UNLIMITED POWAH !!</Description>
+        <Version>1.0.0</Version>
+
+        <ManagedPath>$(GamePath)/ULTRAKILL_Data/Managed</ManagedPath>
+        <BepInExPath>$(ModManagerPath)/BepInEx</BepInExPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- BepInEx / Harmony assemblies -->
+        <Reference Include="$(BepInExPath)/core/BepInEx.dll"  />
+        <Reference Include="$(BepInExPath)/core/0Harmony.dll" />
+
+        <!-- ULTRAKILL / Unity assemblies -->
+        <Reference Include="$(ManagedPath)/Assembly-CSharp.dll"                   />
+        <Reference Include="$(ManagedPath)/UnityEngine.dll"                       />
+        <Reference Include="$(ManagedPath)/UnityEngine.UI.dll"                    />
+        <Reference Include="$(ManagedPath)/UnityEngine.UIModule.dll"              />
+        <Reference Include="$(ManagedPath)/UnityEngine.CoreModule.dll"            />
+        <Reference Include="$(ManagedPath)/UnityEngine.AudioModule.dll"           />
+        <Reference Include="$(ManagedPath)/UnityEngine.InputLegacyModule.dll"     />
+        <Reference Include="$(ManagedPath)/UnityEngine.AssetBundleModule.dll"     />
+        <Reference Include="$(ManagedPath)/UnityEngine.TextRenderingModule.dll"   />
+        <Reference Include="$(ManagedPath)/UnityEngine.ImageConversionModule.dll" />
+        <Reference Include="$(ManagedPath)/Newtonsoft.Json.dll"                   />
+        <Reference Include="$(ManagedPath)/Unity.TextMeshPro.dll"                 />
+        <Reference Include="$(ManagedPath)/Facepunch.Steamworks.Win64.dll"        />
+    </ItemGroup>
+
+    <Target Name="DeployMod" AfterTargets="Build">
+        <PropertyGroup>
+            <CanDeploy>false</CanDeploy>
+            <CanDeploy Condition="'$(BepInExPath)' != '' and Exists('$(BepInExPath)')">true</CanDeploy>
+        </PropertyGroup>
+
+        <Message Text="[InfiniteRailcannon] BepInEx path not configured or found. Skipping auto-deploy..."
+                 Importance="High"
+                 Condition="'$(CanDeploy)' == 'false'" />
+
+        <Copy SourceFiles="$(TargetDir)$(TargetName).dll"
+              DestinationFolder="$(BepInExPath)/plugins/SIGTERMD-InfiniteRailcannon"
+              Condition="'$(CanDeploy)' == 'true'" />
+
+        <Message Text="[InfiniteRailcannon] Successfully deployed mod files to plugin directory !"
+                 Importance="High"
+                 Condition="'$(CanDeploy)' == 'true'" />
+    </Target>
+
+</Project>
