@@ -1,4 +1,5 @@
 using HarmonyLib;
+using System.Linq;
 using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -48,7 +49,7 @@ public class ShootPatch
     [UsedImplicitly]
     private static void Shoot(Railcannon __instance)
     {
-        var beam = Object.FindObjectOfType<RevolverBeam>();
+        var beam = Object.FindObjectsOfType<RevolverBeam>().LastOrDefault();
         if (beam != null)
             beam.damage += Helpers.Charge * 0.5f;
 
