@@ -7,7 +7,7 @@
 # InfiniteRailcannon !!
 </div>
 
-> this is such a s̶t̶u̶p̶i̶d̶ GOOD mod
+> this is such a ~~stupid~~ GOOD mod
 
 Have you ever thought that the Railcannon charge meter should go above 100%? ...no? well i did, so here it is !!!
 
