@@ -9,7 +9,7 @@
 
         <AssemblyName>InfiniteRailcannon</AssemblyName>
         <Description>-- UNLIMITED POWAH !!</Description>
-        <Version>1.0.0</Version>
+        <Version>1.0.1</Version>
 
         <ManagedPath>$(GamePath)/ULTRAKILL_Data/Managed</ManagedPath>
         <BepInExPath>$(ModManagerPath)/BepInEx</BepInExPath>

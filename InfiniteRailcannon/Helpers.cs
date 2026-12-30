@@ -79,8 +79,7 @@ public static class Helpers
             wpos.currentDefault.y + Random.Range(-jitter, jitter),
             wpos.currentDefault.z + Random.Range(-jitter, jitter));
         
-
-        if (_cheatingFlag || Plugin.BitchMode.value) return;
+        if (_cheatingFlag) return;
         if (StatsManager.Instance) StatsManager.Instance.majorUsed = true;
         _cheatingFlag = true;
     }

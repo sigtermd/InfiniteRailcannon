@@ -7,13 +7,12 @@ using PluginConfig.API.Fields;
 
 namespace InfiniteRailcannon;
 
-[BepInPlugin("sigtermd.ultrakill.infiniterailcannon", "InfiniteRailcannon", "1.0.0")]
+[BepInPlugin("sigtermd.ultrakill.infiniterailcannon", "InfiniteRailcannon", "1.0.1")]
 public class Plugin : BaseUnityPlugin
 {
     private static readonly string IconPath = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!, "icon.png");
     private static readonly PluginConfigurator PConfig = PluginConfigurator.Create("Infinite Railcannon", "infiniterailcannon");
-
-    public static BoolField BitchMode;
+    
     public static FloatField ChargeRatePerSecond;
     public static FloatField PitchIncreaseRate;
     public static FloatField JitterIncreaseRate;
@@ -40,7 +39,6 @@ public class Plugin : BaseUnityPlugin
         var enabler = new BoolField(PConfig.rootPanel, "Enabled", "enabler", true);
         var enabledDiv = new ConfigDivision(PConfig.rootPanel, "enabledDiv");
         enabledDiv.interactable = enabler.value;
-        BitchMode = new(enabledDiv, "oh look at me i LOOOOVE CHEATINGGGG >:P", "flagAsCheated", false);
         ChargeRatePerSecond = new(enabledDiv, "Over-Charge Rate Per Second", "chargeRatePerSecond", 0.75f);
         PitchIncreaseRate = new(enabledDiv, "Pitch Increase Rate", "pitchIncreaseRate", 0.15f);
         JitterIncreaseRate = new(enabledDiv, "Jitter Increase Rate", "jitterIncreaseRate", 1f);
