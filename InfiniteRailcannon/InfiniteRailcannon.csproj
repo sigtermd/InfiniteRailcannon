@@ -24,12 +24,12 @@
         <Reference Include="$(MSBuildProjectDirectory)/libs/PluginConfigurator.dll"/>
 
         <!-- ULTRAKILL / Unity assemblies -->
-        <Reference Include="$(ManagedPath)/Assembly-CSharp.dll"                   />
-        <Reference Include="$(ManagedPath)/UnityEngine.dll"                       />
-        <Reference Include="$(ManagedPath)/UnityEngine.UI.dll"                    />
-        <Reference Include="$(ManagedPath)/UnityEngine.UIModule.dll"              />
-        <Reference Include="$(ManagedPath)/UnityEngine.CoreModule.dll"            />
-        <Reference Include="$(ManagedPath)/UnityEngine.AudioModule.dll"           />
+        <Reference Include="$(ManagedPath)/Assembly-CSharp.dll"           />
+        <Reference Include="$(ManagedPath)/UnityEngine.dll"               />
+        <Reference Include="$(ManagedPath)/UnityEngine.UI.dll"            />
+        <Reference Include="$(ManagedPath)/UnityEngine.CoreModule.dll"    />
+        <Reference Include="$(ManagedPath)/UnityEngine.AudioModule.dll"   />
+        <Reference Include="$(ManagedPath)/UnityEngine.PhysicsModule.dll" />
     </ItemGroup>
 
     <Target Name="DeployMod" AfterTargets="Build">

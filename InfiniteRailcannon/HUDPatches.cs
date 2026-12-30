@@ -23,7 +23,8 @@ public class HUDPatches
         altScale.x = value * Plugin.MeterStretchRate.value;
         _instance.meters[3].gameObject.transform.localScale = altScale;
     }
-    
+
+    public static void ResetMeters() => SetMeters(DefaultWidth);
     private static void OnFire() => SetMeters(DefaultWidth);
     
     [HarmonyPostfix]

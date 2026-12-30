@@ -9,7 +9,8 @@
 
 > this is such a ~~stupid~~ GOOD mod
 
-Have you ever thought that the Railcannon charge meter should go above 100%? ...no? well i did, so here it is !!!
+Have you ever thought that the Railcannon charge meter should go above 100%? ...no? well i did, so here it is !!!  
+if something breaks it is part of the experience :}
 
 ---
 
@@ -18,6 +19,7 @@ Have you ever thought that the Railcannon charge meter should go above 100%? ...
 * 2
   * **it makes the railcannon stronger!**
 * **unique charging buffs per variation !!**
+* * **it's just funny lol (you'll see)**
 
 ---
 

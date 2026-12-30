@@ -37,27 +37,44 @@ public static class Helpers
         foreach (var aud in from auds in _audioCache.Values from aud in auds where aud select aud)
             aud.pitch = 1f;
     }
+
+    public static void ResetSpecificPitch(int variant)
+    {
+        if (!_audioCache.TryGetValue(variant, out var audioCache)) return;
+        foreach (var aud in audioCache)
+            if (aud) aud.pitch = 1f;
+        _audioCache.Remove(variant);
+    }
+
+    private static bool VariantNotDisabled(int variant)
+    {
+        return variant switch
+        {
+            0 => Plugin.ElecRailChanges.value,
+            1 => Plugin.SDRailChanges.value,
+            2 => Plugin.MalRailChanges.value,
+            _ => false
+        };
+    }
     
     public static void Update(Railcannon r, WeaponPos wpos)
     {
-        if (IsInactive) return;
+        if (IsInactive || !VariantNotDisabled(r.variation)) return;
         
         var dt = Mathf.Min(Time.deltaTime, 0.05f);
         Charge += Plugin.ChargeRatePerSecond.value * dt;
 
         if (!_audioCache.TryGetValue(r.variation, out var audioCache))
         {
-            audioCache = r.GetComponentsInChildren<AudioSource>();
+            audioCache = VariantNotDisabled(r.variation) ? r.GetComponentsInChildren<AudioSource>() : [];
             _audioCache[r.variation] = audioCache;
         }
         
         foreach (var aud in audioCache)
             if (aud)
-                aud.pitch = 1f + ((Charge - 1f) * 0.2f);
-
-        Plugin.logger.LogInfo($"bababooey {Charge}");
+                aud.pitch = 1f + ((Charge - 1f) * Plugin.PitchIncreaseRate.value);
         
-        var jitter = Charge * 0.005f;
+        var jitter = Charge * 0.005f * Plugin.JitterIncreaseRate.value;
         r.transform.localPosition = new(wpos.currentDefault.x + Random.Range(-jitter, jitter),
             wpos.currentDefault.y + Random.Range(-jitter, jitter),
             wpos.currentDefault.z + Random.Range(-jitter, jitter));
