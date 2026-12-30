@@ -15,6 +15,7 @@ public class Plugin : BaseUnityPlugin
     private static readonly string IconPath = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!, "icon.png");
     private static readonly PluginConfigurator PConfig = PluginConfigurator.Create("Infinite Railcannon", "infiniterailcannon");
 
+    public static BoolField BitchMode;
     public static FloatField ChargeRatePerSecond;
     
     public static BoolField MeterStretching;
@@ -34,6 +35,7 @@ public class Plugin : BaseUnityPlugin
         
         var enabler = new BoolField(PConfig.rootPanel, "Enabled", "enabler", true);
         var enabledDiv = new ConfigDivision(PConfig.rootPanel, "enabledDiv");
+        BitchMode = new(enabledDiv, "oh look at me i LOOOOVE CHEATINGGGG >:P", "flagAsCheated", false);
         ChargeRatePerSecond = new(enabledDiv, "Over-Charge Rate Per Second", "chargeRatePerSecond", 0.75f);
         
         MeterStretching = new(enabledDiv, "Meter Stretching", "meterStretching", true);
@@ -67,4 +69,6 @@ public class Plugin : BaseUnityPlugin
         
         Logger.LogInfo("[InfiniteRailcannon] SOUND CHECK (everything is normal)");
     }
+
+
 }

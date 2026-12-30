@@ -4,6 +4,7 @@
   "website_url": "https://github.com/sigtermd/InfiniteRailcannon/",
   "description": "-- UNLIMITED POWAH !!",
   "dependencies": [
-    "BepInEx-BepInExPack-5.4.2305"
+    "BepInEx-BepInExPack-5.4.2305",
+    "EternalsTeam-PluginConfigurator-1.10.3"
   ]
 }
