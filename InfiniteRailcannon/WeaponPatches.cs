@@ -12,7 +12,7 @@ public static class UpdatePatch
     // nevermind :/
     [HarmonyPostfix]
     [UsedImplicitly]
-    private static void Postfix(Railcannon __instance) => Helpers.Update(__instance);
+    private static void Postfix(Railcannon __instance, ref WeaponPos ___wpos) => Helpers.Update(__instance, ___wpos);
 }
 
 [HarmonyPatch(typeof(Railcannon), "Shoot")]

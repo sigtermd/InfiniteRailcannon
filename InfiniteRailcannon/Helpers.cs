@@ -38,7 +38,7 @@ public static class Helpers
             aud.pitch = 1f;
     }
     
-    public static void Update(Railcannon r)
+    public static void Update(Railcannon r, WeaponPos wpos)
     {
         if (IsInactive) return;
         
@@ -54,8 +54,14 @@ public static class Helpers
         foreach (var aud in audioCache)
             if (aud)
                 aud.pitch = 1f + ((Charge - 1f) * 0.2f);
-        
+
         Plugin.logger.LogInfo($"bababooey {Charge}");
+        
+        var jitter = Charge * 0.005f;
+        r.transform.localPosition = new(wpos.currentDefault.x + Random.Range(-jitter, jitter),
+            wpos.currentDefault.y + Random.Range(-jitter, jitter),
+            wpos.currentDefault.z + Random.Range(-jitter, jitter));
+        
 
         if (_cheatingFlag || Plugin.BitchMode.value) return;
         if (StatsManager.Instance) StatsManager.Instance.majorUsed = true;
