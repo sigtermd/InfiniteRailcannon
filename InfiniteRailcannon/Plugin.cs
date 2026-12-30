@@ -39,6 +39,7 @@ public class Plugin : BaseUnityPlugin
         
         var enabler = new BoolField(PConfig.rootPanel, "Enabled", "enabler", true);
         var enabledDiv = new ConfigDivision(PConfig.rootPanel, "enabledDiv");
+        enabledDiv.interactable = enabler.value;
         BitchMode = new(enabledDiv, "oh look at me i LOOOOVE CHEATINGGGG >:P", "flagAsCheated", false);
         ChargeRatePerSecond = new(enabledDiv, "Over-Charge Rate Per Second", "chargeRatePerSecond", 0.75f);
         PitchIncreaseRate = new(enabledDiv, "Pitch Increase Rate", "pitchIncreaseRate", 0.15f);
@@ -46,19 +47,23 @@ public class Plugin : BaseUnityPlugin
         
         MeterStretching = new(enabledDiv, "Meter Stretching", "meterStretching", true);
         var meterStretchDiv = new ConfigDivision(enabledDiv, "meterStretchDiv");
+        meterStretchDiv.interactable = MeterStretching.value;
         MeterStretchRate = new(meterStretchDiv, "Meter Stretch Rate", "meterStretchRate", 1f);
         
         ElecRailChanges = new(enabledDiv, "Electric Rail Changes", "electricRailChanges", true);
         var elecRailDiv = new ConfigDivision(enabledDiv, "elecRailDiv");
+        elecRailDiv.interactable = ElecRailChanges.value;
         BeamDamageMult = new(elecRailDiv, "Beam Damage Multiplier", "beamDamageMultiplier", 0.33f);
         
         SDRailChanges = new(enabledDiv, "Screwdriver Changes", "sdRailChanges", true);
         var sdRailDiv = new ConfigDivision(enabledDiv, "sdRailDiv");
+        sdRailDiv.interactable = SDRailChanges.value;
         SDDamageMult = new(sdRailDiv, "Screwdriver Dmg Multiplier", "sdDamageMult", 0.5f);
         SDSpeedMult = new(sdRailDiv, "Screwdriver Velocity Multiplier", "sdSpeedMult", 100f);
         
         MalRailChanges = new(enabledDiv, "Mal Rail Changes", "malRailChanges", true);
         var malRailDiv = new ConfigDivision(enabledDiv, "malRailDiv");
+        malRailDiv.interactable = MalRailChanges.value;
         ExplosionMultScale = new(malRailDiv, "Explosion Multiplier Scale", "explosionMultScale", 0.75f);
         UnblockableThreshold = new(malRailDiv, "Expl. Unblockable Threshold", "unblockableThreshold", 5f);
         
