@@ -1,5 +1,7 @@
 using HarmonyLib;
 using JetBrains.Annotations;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,9 +13,14 @@ public static class Helpers
     private const string MainMenuGuid = "b3e7f2f8052488a45b35549efb98d902";
     public static float Charge = 1f;
     private static bool _cheatingFlag;
+    private static Dictionary<int, AudioSource[]> _audioCache = [];
+    
+    public static bool IsInactive =>
+        SceneManager.GetActiveScene().name == MainMenuGuid || GunControl.Instance?.currentSlotIndex != 4 ||
+        Time.timeScale <= 0.1f || WeaponCharges.Instance.raicharge < 5.0f;
     
     [HarmonyPatch(typeof(StatsManager), "Awake")]
-    public class StatsManagerPatch
+    public static class StatsManagerPatch
     {
         [HarmonyPostfix]
         [UsedImplicitly]
@@ -21,22 +28,35 @@ public static class Helpers
         {
             Charge = 1f;
             _cheatingFlag = false;
+            _audioCache = [];
         }
     }
 
-    public static bool IsInactive =>
-        SceneManager.GetActiveScene().name == MainMenuGuid || GunControl.Instance?.currentSlotIndex != 4 ||
-        Time.timeScale <= 0.1f || WeaponCharges.Instance.raicharge < 5.0f;
-
-    public static void Update()
+    public static void ResetPitches()
+    {
+        foreach (var aud in from auds in _audioCache.Values from aud in auds where aud select aud)
+            aud.pitch = 1f;
+    }
+    
+    public static void Update(Railcannon r)
     {
         if (IsInactive) return;
         
         var dt = Mathf.Min(Time.deltaTime, 0.05f);
         Charge += Plugin.ChargeRatePerSecond.value * dt;
+
+        if (!_audioCache.TryGetValue(r.variation, out var audioCache))
+        {
+            audioCache = r.GetComponentsInChildren<AudioSource>();
+            _audioCache[r.variation] = audioCache;
+        }
+        
+        foreach (var aud in audioCache)
+            if (aud)
+                aud.pitch = 1f + ((Charge - 1f) * 0.2f);
         
         Plugin.logger.LogInfo($"bababooey {Charge}");
-        
+
         if (_cheatingFlag || Plugin.BitchMode.value) return;
         if (StatsManager.Instance) StatsManager.Instance.majorUsed = true;
         _cheatingFlag = true;

@@ -1,27 +1,18 @@
 using System;
 using System.Linq;
-using System.Reflection;
-using System.Collections.Generic;
 using JetBrains.Annotations;
 using HarmonyLib;
 using UnityEngine;
 
 namespace InfiniteRailcannon;
 
-[HarmonyPatch]
-public static class ChargePatch
+[HarmonyPatch(typeof(Railcannon), "Update")]
+public static class UpdatePatch
 {
-    // un-redundancy ??
-    [UsedImplicitly]
-    public static IEnumerable<MethodBase> TargetMethods()
-    {
-        yield return AccessTools.Method(typeof(WeaponCharges), "MaxCharges");
-        yield return AccessTools.Method(typeof(WeaponCharges), "Charge");
-    }
-    
+    // nevermind :/
     [HarmonyPostfix]
     [UsedImplicitly]
-    private static void Postfix() => Helpers.Update();
+    private static void Postfix(Railcannon __instance) => Helpers.Update(__instance);
 }
 
 [HarmonyPatch(typeof(Railcannon), "Shoot")]
@@ -37,8 +28,10 @@ public static class ShootPatch
         var beam = UnityEngine.Object.FindObjectsOfType<RevolverBeam>().LastOrDefault();
         if (beam != null && beam.sourceWeapon == __instance.gameObject)
             beam.damage += Helpers.Charge * Plugin.BeamDamageMult.value;
-
+        
+        Helpers.ResetPitches();
         OnFire?.Invoke();
+        
         if (__instance.variation != 2) Helpers.Charge = 1f;
         if (__instance.variation == 2) MalFired = true;
     }
